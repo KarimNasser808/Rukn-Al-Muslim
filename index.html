@@ -571,6 +571,45 @@
         .one .txt {
             overflow: hidden
         }
+
+        @font-face{font-family:UthmanicHafs;src:url(uthmanic-hafs.woff2) format("woff2");font-display:swap}
+        :root{--mb:#fbf6e9;--mi:#1d1710;--ma:#a98458;--mh:rgba(244,214,92,.5)}
+        @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mb:#17140e;--mi:#efe6d2;--ma:#c9a56b;--mh:rgba(230,197,106,.25)}}
+        :root[data-theme="dark"]{--mb:#17140e;--mi:#efe6d2;--ma:#c9a56b;--mh:rgba(230,197,106,.25)}
+        nav button{font-size:11px}
+        .mx{display:none;gap:4px}.mx button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 9px;font:inherit;font-size:12px}
+        .mp{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--mb);color:var(--mi);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+        .mh{display:flex;justify-content:space-between;padding:9px 18px 4px;color:var(--ma);font-size:14px}
+        .bms{display:flex;gap:6px;padding:2px 10px 6px}
+        .bms button{flex:1;min-width:0;border:1.5px solid var(--bc);background:none;border-radius:10px;padding:3px 4px;font:inherit;font-size:11px;color:var(--mi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .bms button:disabled{opacity:.45;border-style:dashed}
+        .mc{flex:1;overflow-y:auto;padding:2px 16px 14px;font-family:UthmanicHafs,Amiri,serif;font-size:var(--fs,26px);line-height:2.15;user-select:none;-webkit-user-select:none}
+        .bl{text-align:justify;text-justify:inter-word}.bl.en{text-align-last:center}
+        .sb{margin:10px 0 4px;padding:6px;text-align:center;border:1.5px solid var(--ma);border-radius:8px;color:var(--ma);background:linear-gradient(90deg,transparent,var(--mh),transparent);font-size:1.05em;line-height:1.7}
+        .bs{text-align:center;margin:2px 0 4px}
+        .ay{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+        .ay.sel{background:var(--mh)}.ay.b0{background:rgba(212,160,23,.32)}.ay.b1{background:rgba(31,157,107,.28)}.ay.b2{background:rgba(210,80,107,.26)}
+        .an{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin:0 .25em;border:1.5px solid var(--ma);border-radius:50%;box-shadow:inset 0 0 0 2px var(--mb),inset 0 0 0 3px var(--ma);font:700 .46em Cairo,sans-serif;color:var(--mi);vertical-align:middle;line-height:1}
+        .an.bk{background:var(--bc);border-color:var(--bc);color:#fff;box-shadow:none}
+        .mf{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-top:1px solid var(--line);color:var(--ma);font-size:13px}
+        .mf button{background:none;border:0;color:var(--ma);font:inherit;padding:4px 8px}
+        .ov{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end}
+        .sh{width:100%;max-height:82vh;overflow:auto;background:var(--bg1);color:var(--ink);border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+        .sh h3{margin:12px 0 8px;font-size:15px;color:var(--gold)}
+        .sh-a{font-family:UthmanicHafs,Amiri,serif;font-size:21px;line-height:2;text-align:center;max-height:22vh;overflow:auto}
+        .sh-r{display:flex;gap:8px;margin-top:10px}
+        .sh-r button,.sh-r input,.gr button,.ls button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;font-size:14px}
+        .sh-r button[style]{border-color:var(--bc);border-width:1.5px}
+        .gr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ls{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+        .ls button{display:flex;justify-content:space-between;font-size:13px}.ls small{color:var(--mute)}
+        .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+        .sg div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+        .sg b{display:block;font-size:20px;color:var(--em)}.sg span{font-size:12px;color:var(--mute)}
+        .pb{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;background:var(--em)}
+        .br{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:6px}
+        .br div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px;color:var(--mute)}
+        .br i{display:block;width:100%;background:var(--em);border-radius:4px 4px 0 0;min-height:2px}
+        .rc{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
     </style>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0f7a5c">
@@ -588,6 +627,7 @@
     </header>
     <div class="top"><b id="hn"></b>
         <div class="seg" id="sg"><button>الصباح</button><button>المساء</button></div>
+        <div class="mx" id="mx"><button id="bm">A−</button><button id="bp">A+</button><button id="bi">الفهرس</button><button id="bt">الإحصائيات</button></div>
     </div>
     <main id="m"></main>
     <nav id="nv"></nav>
@@ -672,7 +712,108 @@
         try { const x = JSON.parse(localStorage.getItem("azkar") || "{}"); if (x.d == day) S = x.s || {} } catch (e) { }
         const save = () => { try { localStorage.setItem("azkar", JSON.stringify({ d: day, s: S })) } catch (e) { } };
         const rl = n => n == 1 ? "مرة واحدة" : n == 2 ? "مرتان" : n <= 10 ? nf(n) + " مرات" : nf(n) + " مرة";
+                const SHOW_ICONS = true;
+        D.push({ k: "المصحف", n: "المصحف", e: "📖", i: [], mush: 1 });
+        const MK = "mushaf2", BC = ["#d4a017", "#1f9d6b", "#d2506b"], AN = n => (+n).toLocaleString("ar-EG");
+        let M = {}; try { M = JSON.parse(localStorage.getItem(MK) || "{}") } catch (e) { }
+        M.bm = M.bm || [null, null, null]; M.kh = M.kh || { p: [], n: 0, done: [] }; M.days = M.days || {}; M.last = M.last || 1; M.fs = M.fs || 26;
+        const sv = () => { try { localStorage.setItem(MK, JSON.stringify(M)) } catch (e) { } };
+        const dk = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        const today = () => M.days[dk()] = M.days[dk()] || { l: [], s: 0 };
+        const ub = (a, x) => { let l = 0, h = a.length; while (l < h) { const m = (l + h) >> 1; if (a[m] <= x) l = m + 1; else h = m } return l - 1 };
+        let Q = null, pg = 1, sel = -1, rt = 0, lastAct = Date.now();
+        const ldQ = () => Q ? Promise.resolve(Q) : fetch("quran.json").then(r => r.json()).then(j => { Q = j; Q.W = j.w.split(" "); Q.bs = Q.W.slice(0, 4).join(" "); Q.sf = j.sn.map(x => x[3]); Q.sm = new Map(j.ss.map((w, i) => [w, i])); return Q });
+        const ayInfo = g => { const si = ub(Q.sf, g); return { s: si, n: g - Q.sn[si][3] + 1, name: Q.sn[si][0] } };
+        const ayTxt = g => Q.W.slice(Q.as[g], Q.as[g + 1] ?? Q.W.length).join(" ").replace(/\u00a0/g, " ");
+        const pageOf = w => ub(Q.ps, w) + 1;
+        const fmtT = s => s < 60 ? AN(s) + " ث" : s < 3600 ? AN(Math.round(s / 60)) + " د" : AN(Math.floor(s / 3600)) + " س " + AN(Math.round(s % 3600 / 60)) + " د";
+        function markRead(p) {
+            const d = today(); if (!d.l.includes(p)) d.l.push(p);
+            if (!M.kh.p.includes(p)) { M.kh.p.push(p); if (M.kh.p.length >= 604) { M.kh.n++; M.kh.done.push(dk()); M.kh.p = [] } }
+            sv()
+        }
+        setInterval(() => { if (D[cur].mush && !document.hidden && Date.now() - lastAct < 90000) { const d = today(); d.s++; if (d.s % 10 == 0) sv() } }, 1000);
+        document.addEventListener("visibilitychange", () => { if (document.hidden) sv() });
+        function sheet(html, init) {
+            const o = document.createElement("div"); o.className = "ov"; o.innerHTML = `<div class="sh">${html}</div>`;
+            o.onclick = e => { if (e.target == o) o.remove() }; document.body.append(o); init && init(o.firstChild, () => o.remove())
+        }
+        function pageHTML(p) {
+            const a = Q.ps[p - 1], z = p < 604 ? Q.ps[p] : Q.W.length; let h = "", blk = "", open = false;
+            const flush = en => { if (open) { blk += "</span>"; open = false } if (blk) { h += `<div class="bl${en ? " en" : ""}">${blk}</div>`; blk = "" } };
+            for (let i = a; i < z; i++) {
+                if (Q.sm.has(i)) { flush(1); const s = Q.sm.get(i); h += `<div class="sb">سورة ${Q.sn[s][0]}</div>`; if (Q.sn[s][2] && s) h += `<div class="bs">${Q.bs}</div>` }
+                const g = ub(Q.as, i); if (!open) { const bi = M.bm.findIndex(b => b && b.g == g); blk += `<span class="ay${bi >= 0 ? " b" + bi : ""}${sel == g ? " sel" : ""}" data-g="${g}">`; open = true }
+                blk += Q.W[i] + " ";
+                if (Q.as[g + 1] === i + 1 || i + 1 === Q.W.length) { const bi = M.bm.findIndex(b => b && b.g == g); blk += `<b class="an${bi >= 0 ? " bk" : ""}"${bi >= 0 ? ` style="--bc:${BC[bi]}"` : ""}>${AN(ayInfo(g).n)}</b></span> `; open = false }
+            }
+            flush(Q.sm.has(z) || z >= Q.W.length); return h
+        }
+        function show(p, keep) {
+            pg = Math.min(604, Math.max(1, p)); M.last = pg; sv();
+            const mc = $("#mc"), top = keep ? mc.scrollTop : 0; mc.style.setProperty("--fs", M.fs + "px"); mc.innerHTML = pageHTML(pg); mc.scrollTop = top;
+            const a = Q.ps[pg - 1], z = pg < 604 ? Q.ps[pg] : Q.W.length;
+            $("#mj").textContent = "الجزء " + AN(ub(Q.js, a) + 1); $("#ms").textContent = Q.sn[ub(Q.sf, ub(Q.as, z - 1))][0];
+            $("#pn").textContent = AN(pg) + " / " + AN(604);
+            $("#bk").innerHTML = ""; M.bm.forEach((b, i) => {
+                const x = document.createElement("button"); x.style.setProperty("--bc", BC[i]); x.disabled = !b;
+                if (b) { const f = ayInfo(b.g); x.textContent = `${AN(i + 1)}· ${f.name} ${AN(f.n)}`; x.onclick = () => { sel = b.g; show(pageOf(Q.as[b.g])); const e = $("#mc").querySelector(`.ay[data-g="${b.g}"]`); e && e.scrollIntoView({ block: "center" }) } } else x.textContent = `علامة ${AN(i + 1)}`;
+                $("#bk").append(x)
+            });
+            clearTimeout(rt); rt = setTimeout(() => { if (D[cur].mush && !document.hidden) markRead(pg) }, 12000)
+        }
+        function ayahSheet(g) {
+            const f = ayInfo(g);
+            sheet(`<h3>${f.name} • آية ${AN(f.n)}</h3><div class="sh-a">${ayTxt(g)}</div><div class="sh-r">${[0, 1, 2].map(i => `<button data-b="${i}" style="--bc:${BC[i]}">${M.bm[i] ? (M.bm[i].g == g ? "إزالة" : "استبدال") : "حفظ"} علامة ${AN(i + 1)}</button>`).join("")}</div><div class="sh-r"><button data-c>نسخ الآية</button></div>`, (el, close) => {
+                el.onclick = e => {
+                    const b = e.target.closest("[data-b]"), c = e.target.closest("[data-c]");
+                    if (b) { const i = +b.dataset.b; if (M.bm[i] && M.bm[i].g == g) M.bm[i] = null; else { M.bm = M.bm.map(x => x && x.g == g ? null : x); M.bm[i] = { g } } sv(); sel = -1; close(); show(pg, 1) }
+                    if (c) { navigator.clipboard && navigator.clipboard.writeText(ayTxt(g) + " ﴿" + AN(f.n) + "﴾ [" + f.name + "]"); c.textContent = "تم النسخ ✓" }
+                }
+            })
+        }
+        function indexSheet() {
+            const jp = Q.js.map(w => pageOf(w)), sp = Q.ss.map(w => pageOf(w));
+            sheet(`<div class="sh-r"><input id="gp" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة"><button data-g>اذهب</button></div><h3>الأجزاء</h3><div class="gr">${jp.map((p, i) => `<button data-p="${p}">${AN(i + 1)}</button>`).join("")}</div><h3>السور</h3><div class="ls">${Q.sn.map((s, i) => `<button data-p="${sp[i]}"><span>${AN(i + 1)}. ${s[0]}</span><small>${AN(sp[i])}</small></button>`).join("")}</div>`, (el, close) => {
+                el.onclick = e => { const b = e.target.closest("[data-p]"); if (b) { close(); sel = -1; show(+b.dataset.p) } if (e.target.closest("[data-g]")) { const v = +el.querySelector("#gp").value; if (v >= 1 && v <= 604) { close(); sel = -1; show(v) } } }
+            })
+        }
+        function statsSheet() {
+            sv();
+            const ks = Object.keys(M.days).filter(k => M.days[k].l.length).sort(); let tp = 0, ts = 0, best = 0, run = 0, prev = null;
+            ks.forEach(k => { const d = M.days[k]; tp += d.l.length; ts += d.s; const t = Date.parse(k + "T00:00:00"); run = prev !== null && Math.round((t - prev) / 864e5) == 1 ? run + 1 : 1; prev = t; best = Math.max(best, run) });
+            let st = 0, d = new Date(); if (!(M.days[dk(d)] && M.days[dk(d)].l.length)) d.setDate(d.getDate() - 1); while (M.days[dk(d)] && M.days[dk(d)].l.length) { st++; d.setDate(d.getDate() - 1) }
+            const T = M.days[dk()] || { l: [], s: 0 }, days = [];
+            for (let i = 13; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); const r = M.days[dk(x)]; days.push([x.getDate(), r ? r.l.length : 0]) }
+            const mx = Math.max(1, ...days.map(x => x[1])), kp = M.kh.p.length;
+            const cells = [["السلسلة الحالية (streak)", AN(st) + " يوم"], ["أطول سلسلة", AN(best) + " يوم"], ["مرات الختم", AN(M.kh.n)], ["أيام القراءة", AN(ks.length)], ["صفحات اليوم", AN(T.l.length)], ["وقت اليوم", fmtT(T.s)], ["إجمالي الصفحات", AN(tp)], ["إجمالي الوقت", fmtT(ts)]];
+            sheet(`<div class="sg">${cells.map(c => `<div><b>${c[1]}</b><span>${c[0]}</span></div>`).join("")}</div>
+            <h3>الختمة الحالية: ${AN(kp)} من ${AN(604)} صفحة</h3><div class="pb"><i style="width:${kp / 6.04}%"></i></div>
+            <h3>الصفحات في آخر ١٤ يوم</h3><div class="br">${days.map(x => `<div><i style="height:${x[1] / mx * 70}%"></i>${AN(x[0])}</div>`).join("")}</div>
+            <h3>آخر أيام القراءة</h3>${ks.slice(-10).reverse().map(k => `<div class="rc"><span>${new Date(k + "T00:00:00").toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })}</span><span>${AN(M.days[k].l.length)} صفحة • ${fmtT(M.days[k].s)}</span></div>`).join("") || "<div class='rc'>لسه مفيش قراءة مسجلة</div>"}
+            ${M.kh.done.length ? `<h3>تواريخ الختمات</h3>${M.kh.done.map(k => `<div class="rc"><span>ختمة</span><span>${new Date(k + "T00:00:00").toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" })}</span></div>`).join("")}` : ""}
+            <div class="hint">الصفحة بتتحسب «مقروءة» لما تفضل عليها ١٢ ثانية</div>`)
+        }
+        function mushRender() {
+            $("#hn").textContent = "المصحف"; $("#sg").style.display = "none";
+            document.querySelectorAll("nav button").forEach((b, i) => b.classList.toggle("on", i == cur));
+            const m = $("#m"); m.innerHTML = '<div class="toast">جاري تحميل المصحف…</div>';
+            let sx = 0, sy = 0; const act = () => lastAct = Date.now(), go = (dx, dy) => { if (Q && Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) { sel = -1; show(pg + (dx > 0 ? 1 : -1)) } };
+            m.ontouchstart = e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; act() }; m.ontouchend = e => { const t = e.changedTouches[0]; go(t.clientX - sx, t.clientY - sy) };
+            m.onpointerdown = e => { if (e.pointerType == "mouse") { sx = e.clientX; sy = e.clientY } }; m.onpointerup = e => { if (e.pointerType == "mouse") go(e.clientX - sx, e.clientY - sy) };
+            ldQ().then(() => {
+                if (!D[cur].mush) return;
+                m.innerHTML = `<div class="mp"><div class="mh"><span id="mj"></span><span id="ms"></span></div><div class="bms" id="bk"></div><div class="mc" id="mc"></div><div class="mf"><button id="pv">› السابقة</button><span id="pn"></span><button id="nx">التالية ‹</button></div></div>`;
+                $("#pv").onclick = () => { sel = -1; show(pg - 1) }; $("#nx").onclick = () => { sel = -1; show(pg + 1) };
+                $("#mc").onclick = e => { act(); const a = e.target.closest(".ay"); if (a) { sel = +a.dataset.g; show(pg, 1); ayahSheet(sel) } }; $("#mc").onscroll = act;
+                show(M.last)
+            }).catch(() => { m.innerHTML = '<div class="toast">تعذّر تحميل المصحف (quran.json)</div>' })
+        }
+        $("#bm").onclick = () => { M.fs = Math.max(18, M.fs - 2); sv(); Q && $("#mc") && show(pg, 1) };
+        $("#bp").onclick = () => { M.fs = Math.min(42, M.fs + 2); sv(); Q && $("#mc") && show(pg, 1) };
+        $("#bi").onclick = () => Q && indexSheet(); $("#bt").onclick = statsSheet;
         function render() {
+            clearTimeout(rt); $("#mx").style.display = D[cur].mush ? "flex" : "none"; if (D[cur].mush) return mushRender();
             const k = cur + (cur == 0 ? "_" + mode : ""), v = S[k] = S[k] || {}, m = $("#m"), c = D[cur], L = []; let pos = 0;
             $("#hn").textContent = cur == 0 ? (mode ? "أذكار المساء" : "أذكار الصباح") : c.k;
             $("#sg").style.display = cur == 0 ? "flex" : "none";
@@ -706,7 +847,7 @@
             m.onpointerup = e => { if (e.pointerType == "mouse") go(e.clientX - sx, e.clientY - sy) };
             draw();
         }
-        D.forEach((c, i) => { const b = document.createElement("button"); b.innerHTML = `<em>${c.e}</em>${c.n}`; b.onclick = () => { cur = i; render(); scrollTo({ top: 0 }) }; $("#nv").append(b) });
+        D.forEach((c, i) => { const b = document.createElement("button"); b.innerHTML = SHOW_ICONS ? `<em>${c.e}</em>${c.n}` : c.n; b.onclick = () => { cur = i; render(); scrollTo({ top: 0 }) }; $("#nv").append(b) });
         [...$("#sg").children].forEach((b, i) => b.onclick = () => { mode = i; render(); scrollTo({ top: 0 }) });
         $("#tg").onclick = () => { const r = document.documentElement, dk = getComputedStyle(r).colorScheme == "dark"; r.dataset.theme = dk ? "light" : "dark" };
         for (let i = 0; i < 26; i++) { const e = document.createElement("i"); e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 4}s`; $("#st").append(e) }
