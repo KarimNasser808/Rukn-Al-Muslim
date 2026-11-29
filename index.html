@@ -607,6 +607,18 @@
         .dua{font-family:Amiri,serif;font-size:calc(var(--fs,26px)*.85);line-height:2.1;text-align:center;padding:10px 2px}
         .dua h2{margin:6px 0;color:var(--ma);font-size:1.15em}.dua p{margin:6px 0 18px}
         .dua .go{border:1.5px solid var(--ma);background:none;color:var(--mi);border-radius:14px;padding:10px 22px;font:inherit;font-size:16px}
+
+        .pbt{width:auto;padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font:inherit}
+        .pbt small{font-size:10px;color:var(--mute)}.pbt b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}.pbt.on{border-color:var(--em)}
+        .sh-r select{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;font-size:13px}
+        .cq{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font:inherit;font-size:15px;margin-bottom:10px}
+        .pw{padding:4px 2px 18px}.pw h3{margin:16px 0 4px;font-size:14px;color:var(--mute)}
+        .pc{margin:12px 0;padding:18px 14px;border-radius:24px;text-align:center;color:#fbf3dc;background:linear-gradient(135deg,var(--em),var(--em2))}
+        .pc small{display:block;opacity:.85;font-size:13px}.pc strong{display:block;font-size:30px;margin:2px 0}
+        .pc .pt{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;direction:ltr}
+        .pc .bar2{height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden;margin:12px 6px 0}.pc .bar2 i{display:block;height:100%;background:#fbf3dc}
+        .pr{display:flex;justify-content:space-between;padding:12px 14px;margin-bottom:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:16px}
+        .pr.nx{border-color:var(--em);box-shadow:0 0 0 1.5px var(--em) inset;font-weight:700}.pr.ps{opacity:.55}.pr span:last-child{font-variant-numeric:tabular-nums}
     </style>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0f7a5c">
@@ -620,7 +632,7 @@
 <body>
     <div class="stars" id="st"></div>
     <header>
-        <h1 id="ttl">ركن المسلم</h1><div class="hb"><button class="tg" id="mt" aria-label="مصحف / أذكار">📖</button><button class="tg" id="tg" aria-label="theme">🌓</button></div>
+        <h1 id="ttl">ركن المسلم</h1><div class="hb"><button class="tg" id="mt" aria-label="مصحف / أذكار">📖</button><button class="tg pbt" id="pb" aria-label="الصلاة الجاية"><small id="pn1">مواعيد الصلاة</small><b id="pn2">حدد الموقع</b></button><button class="tg" id="tg" aria-label="theme">🌓</button></div>
     </header>
     <div class="top"><b id="hn"></b>
         <div class="seg" id="sg"><button>الصباح</button><button>المساء</button></div>
@@ -828,9 +840,96 @@
                 $("#bm").onclick = () => { M.fs = Math.max(18, M.fs - 2); sv(); Q && $("#mc") && show(pg, 1) };
         $("#bp").onclick = () => { M.fs = Math.min(42, M.fs + 2); sv(); Q && $("#mc") && show(pg, 1) };
         $("#bi").onclick = () => Q && indexSheet(); $("#bt").onclick = statsSheet; $("#bb").onclick = () => Q && bmSheet();
-        $("#mt").onclick = () => { inM = !inM; $("#mt").textContent = inM ? "📿" : "📖"; lastAct = Date.now(); render() };
+        $("#mt").onclick = () => { inP = false; inM = !inM; $("#mt").textContent = inM ? "📿" : "📖"; lastAct = Date.now(); render() };
+        /* ===== مواعيد الصلاة ===== */
+        const PK = "pray1"; let P = {}; try { P = JSON.parse(localStorage.getItem(PK) || "{}") } catch (e) { }
+        P.m = P.m || "egypt"; P.a = P.a || 1; let inP = false;
+        const psv = () => { try { localStorage.setItem(PK, JSON.stringify(P)) } catch (e) { } };
+        const ad = s => String(s).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
+        const METH = { egypt: ["الهيئة المصرية العامة للمساحة", 19.5, 17.5], mwl: ["رابطة العالم الإسلامي", 18, 17], makkah: ["أم القرى (مكة)", 18.5, 0], karachi: ["جامعة العلوم الإسلامية - كراتشي", 18, 18], isna: ["أمريكا الشمالية (ISNA)", 15, 15] };
+        const ORD = [["f", "الفجر"], ["d", "الظهر"], ["a", "العصر"], ["m", "المغرب"], ["i", "العشاء"]];
+        const CITIES = [["القاهرة", 30.0444, 31.2357, "Africa/Cairo"], ["الجيزة", 30.0131, 31.2089, "Africa/Cairo"], ["الإسكندرية", 31.2001, 29.9187, "Africa/Cairo"], ["بورسعيد", 31.2653, 32.3019, "Africa/Cairo"], ["السويس", 29.9668, 32.5498, "Africa/Cairo"], ["الإسماعيلية", 30.5965, 32.2715, "Africa/Cairo"], ["دمياط", 31.4165, 31.8133, "Africa/Cairo"], ["المنصورة", 31.0409, 31.3785, "Africa/Cairo"], ["طنطا", 30.7865, 31.0004, "Africa/Cairo"], ["الزقازيق", 30.5877, 31.502, "Africa/Cairo"], ["بنها", 30.466, 31.1848, "Africa/Cairo"], ["شبين الكوم", 30.5972, 30.9876, "Africa/Cairo"], ["دمنهور", 31.0341, 30.4682, "Africa/Cairo"], ["كفر الشيخ", 31.1107, 30.9388, "Africa/Cairo"], ["الفيوم", 29.3084, 30.8428, "Africa/Cairo"], ["بني سويف", 29.0661, 31.0994, "Africa/Cairo"], ["المنيا", 28.1099, 30.7503, "Africa/Cairo"], ["أسيوط", 27.1783, 31.1859, "Africa/Cairo"], ["سوهاج", 26.5591, 31.6948, "Africa/Cairo"], ["قنا", 26.1551, 32.716, "Africa/Cairo"], ["الأقصر", 25.6872, 32.6396, "Africa/Cairo"], ["أسوان", 24.0889, 32.8998, "Africa/Cairo"], ["الغردقة", 27.2579, 33.8116, "Africa/Cairo"], ["شرم الشيخ", 27.9158, 34.33, "Africa/Cairo"], ["مرسى مطروح", 31.3543, 27.2373, "Africa/Cairo"], ["العريش", 31.1316, 33.7984, "Africa/Cairo"], ["الخارجة", 25.439, 30.5586, "Africa/Cairo"], ["مكة المكرمة", 21.3891, 39.8579, "Asia/Riyadh"], ["المدينة المنورة", 24.4672, 39.6111, "Asia/Riyadh"], ["الرياض", 24.7136, 46.6753, "Asia/Riyadh"], ["جدة", 21.4858, 39.1925, "Asia/Riyadh"], ["دبي", 25.2048, 55.2708, "Asia/Dubai"], ["أبوظبي", 24.4539, 54.3773, "Asia/Dubai"], ["الدوحة", 25.2854, 51.531, "Asia/Qatar"], ["الكويت", 29.3759, 47.9774, "Asia/Kuwait"], ["المنامة", 26.2285, 50.586, "Asia/Bahrain"], ["مسقط", 23.588, 58.3829, "Asia/Muscat"], ["عمّان", 31.9454, 35.9284, "Asia/Amman"], ["القدس", 31.7683, 35.2137, "Asia/Jerusalem"], ["بيروت", 33.8938, 35.5018, "Asia/Beirut"], ["دمشق", 33.5138, 36.2765, "Asia/Damascus"], ["بغداد", 33.3152, 44.3661, "Asia/Baghdad"], ["الخرطوم", 15.5007, 32.5599, "Africa/Khartoum"], ["طرابلس", 32.8872, 13.1913, "Africa/Tripoli"], ["تونس", 36.8065, 10.1815, "Africa/Tunis"], ["الجزائر", 36.7538, 3.0588, "Africa/Algiers"], ["الرباط", 34.0209, -6.8416, "Africa/Casablanca"], ["الدار البيضاء", 33.5731, -7.5898, "Africa/Casablanca"], ["إسطنبول", 41.0082, 28.9784, "Europe/Istanbul"], ["لندن", 51.5074, -0.1278, "Europe/London"], ["باريس", 48.8566, 2.3522, "Europe/Paris"], ["برلين", 52.52, 13.405, "Europe/Berlin"], ["نيويورك", 40.7128, -74.006, "America/New_York"], ["تورنتو", 43.6532, -79.3832, "America/Toronto"], ["سيدني", -33.8688, 151.2093, "Australia/Sydney"]];
+        function calc(y, mo, d, lat, lng, tz, me, asr) {
+            const R = Math.PI / 180, sn = x => Math.sin(x * R), cs = x => Math.cos(x * R), tn = x => Math.tan(x * R), as = x => Math.asin(x) / R, ac = x => Math.acos(x) / R, at2 = (a, b) => Math.atan2(a, b) / R, acot = x => Math.atan(1 / x) / R, fx = (a, b) => a - b * Math.floor(a / b);
+            let Y = y, K = mo; if (K <= 2) { Y--; K += 12 } const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+            const jd = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (K + 1)) + d + B - 1524.5 - lng / 360;
+            const sp = t => { const D = jd + t - 2451545, g = fx(357.529 + .98560028 * D, 360), q = fx(280.459 + .98564736 * D, 360), L = fx(q + 1.915 * sn(g) + .02 * sn(2 * g), 360), e = 23.439 - 3.6e-7 * D, ra = fx(at2(cs(e) * sn(L), cs(L)) / 15, 24); return { dc: as(sn(e) * sn(L)), eq: q / 15 - ra } };
+            const mid = t => fx(12 - sp(t).eq, 24), ang = (a, t, ccw) => { const dc = sp(t).dc, v = ac((-sn(a) - sn(dc) * sn(lat)) / (cs(dc) * cs(lat))) / 15; return mid(t) + (ccw ? -v : v) };
+            const asrT = (f, t) => { const dc = sp(t).dc; return ang(-acot(f + tn(Math.abs(lat - dc))), t) };
+            let T = { f: 5, sr: 6, d: 12, a: 13, ss: 18, i: 18 };
+            for (let k = 0; k < 2; k++) { const p = {}; for (const n in T) p[n] = T[n] / 24; T = { f: ang(me[1], p.f, 1), sr: ang(.833, p.sr, 1), d: mid(p.d), a: asrT(asr, p.a), ss: ang(.833, p.ss), i: me[2] ? ang(me[2], p.i) : 0 } }
+            const sh = tz - lng / 15, r = { f: T.f + sh, sr: T.sr + sh, d: T.d + sh, a: T.a + sh, m: T.ss + sh }; r.i = me[2] ? T.i + sh : r.m + 1.5; return r
+        }
+        const tzOff = (tz, ms) => { try { const v = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(ms).find(x => x.type == "timeZoneName").value, m = v.match(/([+-])(\d+)(?::(\d+))?/); return m ? (m[1] == "-" ? -1 : 1) * (+m[2] + (+m[3] || 0) / 60) : 0 } catch (e) { return -new Date(ms).getTimezoneOffset() / 60 } };
+        const ymd = tz => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now()) } catch (e) { return dk() } };
+        function pTimes(off) {
+            const l = P.loc, [y, m, d] = ymd(l.tz).split("-").map(Number), u = new Date(Date.UTC(y, m - 1, d + (off || 0))), Y = u.getUTCFullYear(), Mo = u.getUTCMonth() + 1, D = u.getUTCDate();
+            const tz = tzOff(l.tz, Date.UTC(Y, Mo - 1, D, 12)), h = calc(Y, Mo, D, l.lat, l.lng, tz, METH[P.m], P.a), base = Date.UTC(Y, Mo - 1, D), o = {};
+            for (const k in h) o[k] = isFinite(h[k]) ? base + (h[k] - tz) * 36e5 : NaN; return o
+        }
+        function nextP() {
+            const t = pTimes(0), now = Date.now();
+            for (let j = 0; j < 5; j++) { const k = ORD[j][0]; if (t[k] > now) return { k, name: ORD[j][1], at: t[k], prev: j ? t[ORD[j - 1][0]] : pTimes(-1).i, t } }
+            return { k: "f", name: "الفجر", at: pTimes(1).f, prev: t.i, t, tom: 1 }
+        }
+        const cd = ms => { if (!isFinite(ms)) return "--:--:--"; const s = Math.max(0, Math.floor(ms / 1e3)); return ad([Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":")) };
+        const fmtP = ms => isFinite(ms) ? new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: P.loc.tz }).format(ms) : "—";
+        function updTop() {
+            if (!$("#pl")) return; const l = P.loc;
+            $("#pl").textContent = l ? l.name : "الموقع غير محدد";
+            $("#pd").textContent = l ? new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", timeZone: l.tz }).format(Date.now()) + " • " + new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric", timeZone: l.tz }).format(Date.now()) : "";
+            $("#pmt").value = P.m; $("#pas").value = P.a
+        }
+        function updDyn() {
+            const el = $("#pdyn"); if (!el) return;
+            if (!P.loc) { el.innerHTML = '<div class="pc"><strong>حدد موقعك</strong><small>علشان تظهر مواعيد الصلاة</small></div>'; return }
+            const n = nextP(), now = Date.now(), pct = Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100)) || 0;
+            const rows = [["f", "الفجر"], ["sr", "الشروق"], ["d", "الظهر"], ["a", "العصر"], ["m", "المغرب"], ["i", "العشاء"]].map(([k, nm]) => {
+                const tomorrow = k == "f" && n.tom, tt = tomorrow ? n.at : n.t[k];
+                return `<div class="pr${k == n.k ? " nx" : tt < now ? " ps" : ""}"><span>${nm}</span><span>${fmtP(tt)}${tomorrow ? " (بكرة)" : ""}</span></div>`
+            }).join("");
+            el.innerHTML = `<div class="pc"><small>الصلاة الجاية</small><strong>${n.name}</strong><div class="pt">${cd(n.at - now)}</div><small>الساعة ${fmtP(n.at)}${n.tom ? " (بكرة)" : ""}</small><div class="bar2"><i style="width:${pct}%"></i></div></div>${rows}`
+        }
+        function tick() {
+            const b1 = $("#pn1"), b2 = $("#pn2");
+            if (!P.loc) { b1.textContent = "مواعيد الصلاة"; b2.textContent = "حدد الموقع" } else { const n = nextP(); b1.textContent = n.name; b2.textContent = cd(n.at - Date.now()) }
+            if (inP) updDyn()
+        }
+        function setLoc(l) { P.loc = l; psv(); tick(); updTop(); updDyn(); const st = $("#pst"); if (st) st.textContent = "" }
+        const near = (lat, lng) => { let b = null, bd = 60; CITIES.forEach(c => { const R = Math.PI / 180, a = Math.sin((c[1] - lat) * R / 2) ** 2 + Math.cos(lat * R) * Math.cos(c[1] * R) * Math.sin((c[2] - lng) * R / 2) ** 2, dd = 12742 * Math.asin(Math.sqrt(a)); if (dd < bd) { bd = dd; b = c[0] } }); return b };
+        function autoLoc(silent) {
+            const st = $("#pst"); if (!navigator.geolocation) { st && (st.textContent = "المتصفح مش بيدعم تحديد الموقع — اختار مدينتك يدويًا"); !silent && citySheet(); return }
+            st && !silent && (st.textContent = "جاري تحديد موقعك…");
+            navigator.geolocation.getCurrentPosition(pos => {
+                const lat = pos.coords.latitude, lng = pos.coords.longitude, tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                setLoc({ lat, lng, tz, auto: 1, name: near(lat, lng) || "موقعك الحالي (" + ad(lat.toFixed(2)) + "، " + ad(lng.toFixed(2)) + ")" })
+            }, () => { if (silent) return; $("#pst") && ($("#pst").textContent = "تعذّر تحديد الموقع تلقائيًا (اسمح بالوصول للموقع من إعدادات المتصفح) — اختار مدينتك يدويًا"); citySheet() }, { timeout: 15000, maximumAge: 36e5 })
+        }
+        function citySheet() {
+            sheet(`<h3>اختيار المدينة</h3><input class="cq" id="cq" placeholder="ابحث عن مدينة (عربي أو إنجليزي)…"><div class="ls" id="cl"></div><div class="hint" id="ch">البحث عن مدن تانية بيحتاج إنترنت</div>`, (el, close) => {
+                const lst = el.querySelector("#cl"), q = el.querySelector("#cq"), all = CITIES.map(c => ({ name: c[0], lat: c[1], lng: c[2], tz: c[3] })); let cur = all, tm = 0, seq = 0;
+                const draw = () => { lst.innerHTML = cur.map((c, i) => `<button data-i="${i}"><span>${c.name}</span></button>`).join("") || "" }; draw();
+                q.oninput = () => {
+                    const v = q.value.trim(); cur = v ? all.filter(c => c.name.includes(v)) : all; draw(); clearTimeout(tm); if (v.length < 2) return;
+                    const my = ++seq; tm = setTimeout(() => fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=ar&name=" + encodeURIComponent(v)).then(r => r.json()).then(j => {
+                        if (my != seq || !j.results) return; cur = cur.concat(j.results.map(r => ({ name: r.name + (r.admin1 ? "، " + r.admin1 : "") + (r.country ? " — " + r.country : ""), lat: r.latitude, lng: r.longitude, tz: r.timezone }))); draw()
+                    }).catch(() => { }), 450)
+                };
+                el.onclick = e => { const b = e.target.closest("[data-i]"); if (b) { const c = cur[+b.dataset.i]; close(); setLoc({ lat: c.lat, lng: c.lng, tz: c.tz, name: c.name }) } }
+            })
+        }
+        function prayRender() {
+            const m = $("#m"); m.ontouchstart = m.ontouchend = m.onpointerdown = m.onpointerup = null;
+            m.innerHTML = `<div class="pw"><div class="rc" style="border:0;padding-bottom:2px"><b id="pl"></b><span id="pd" style="color:var(--mute);font-size:12px"></span></div><div class="sh-r"><button id="pa">تحديد الموقع تلقائيًا</button><button id="pm2">اختيار المدينة</button></div><div class="hint" id="pst"></div><div id="pdyn"></div><h3>إعدادات الحساب</h3><div class="sh-r"><select id="pmt">${Object.keys(METH).map(k => `<option value="${k}">${METH[k][0]}</option>`).join("")}</select><select id="pas"><option value="1">العصر: جمهور (شافعي/مالكي/حنبلي)</option><option value="2">العصر: حنفي</option></select></div><div class="hint">الحساب فلكي جوه التطبيق من إحداثيات موقعك وبيشتغل أوفلاين، وممكن يختلف دقيقة أو اتنين عن التقويم الرسمي عندك.</div></div>`;
+            $("#pa").onclick = () => autoLoc(); $("#pm2").onclick = citySheet;
+            $("#pmt").onchange = e => { P.m = e.target.value; psv(); tick() }; $("#pas").onchange = e => { P.a = +e.target.value; psv(); tick() };
+            updTop(); updDyn(); if (!P.loc) autoLoc()
+        }
+        $("#pb").onclick = () => { inP = !inP; inM = false; $("#mt").textContent = "📖"; render() };
+        setInterval(tick, 1000); tick();
+        if (P.loc && P.loc.auto && navigator.permissions && navigator.geolocation) navigator.permissions.query({ name: "geolocation" }).then(r => { if (r.state == "granted") navigator.geolocation.getCurrentPosition(pos => { const l = P.loc; if (l && Math.abs(pos.coords.latitude - l.lat) + Math.abs(pos.coords.longitude - l.lng) > .1) autoLoc(1) }, () => { }, { timeout: 8000, maximumAge: 36e5 }) }).catch(() => { });
         function render() {
-            clearTimeout(rt); document.body.classList.toggle("mm", inM); $("#mx").style.display = inM ? "flex" : "none"; $("#hn").style.display = $("#nv").style.display = inM ? "none" : ""; if (inM) return mushRender();
+            clearTimeout(rt); const hid = inM || inP; document.body.classList.toggle("mm", hid); $("#mx").style.display = inM ? "flex" : "none"; $("#hn").style.display = $("#nv").style.display = hid ? "none" : ""; document.querySelector(".top").style.display = inP ? "none" : ""; $("#pb").classList.toggle("on", inP); if (inP) return prayRender(); if (inM) return mushRender();
             const k = cur + (cur == 0 ? "_" + mode : ""), v = S[k] = S[k] || {}, m = $("#m"), c = D[cur], L = []; let pos = 0;
             $("#hn").textContent = cur == 0 ? (mode ? "أذكار المساء" : "أذكار الصباح") : c.k;
             $("#sg").style.display = cur == 0 ? "flex" : "none";
