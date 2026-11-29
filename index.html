@@ -9,9 +9,9 @@
         rel="stylesheet">
     <style>
         :root {
-            --bg1: #f3efe4;
-            --bg2: #d9ece3;
-            --card: rgba(255, 255, 255, .72);
+            --bg1: #f5eedb;
+            --bg2: #e4ebd6;
+            --card: rgba(255, 249, 232, .78);
             --ink: #14342b;
             --mute: #5d7a70;
             --gold: #b8891f;
@@ -24,20 +24,7 @@
             padding-bottom: env(safe-area-inset-bottom, 0px)
         }
 
-        @media (prefers-color-scheme:dark) {
-            :root:not([data-theme="light"]) {
-                --bg1: #07140f;
-                --bg2: #0d2a21;
-                --card: rgba(255, 255, 255, .07);
-                --ink: #eef6f1;
-                --mute: #8fb3a5;
-                --gold: #e6c56a;
-                --em: #2ad3a0;
-                --em2: #0f7a5c;
-                --line: rgba(255, 255, 255, .12);
-                color-scheme: dark
-            }
-        }
+        
 
         :root[data-theme="dark"] {
             --bg1: #07140f;
@@ -573,8 +560,8 @@
         }
 
         @font-face{font-family:UthmanicHafs;src:url(uthmanic-hafs.woff2) format("woff2");font-display:swap}
-        :root{--mb:#fbf6e9;--mi:#1d1710;--ma:#a98458;--mh:rgba(244,214,92,.5)}
-        @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mb:#17140e;--mi:#efe6d2;--ma:#c9a56b;--mh:rgba(230,197,106,.25)}}
+        :root{--mb:#faf3de;--mi:#1d1710;--ma:#a98458;--mh:rgba(244,214,92,.5)}
+        
         :root[data-theme="dark"]{--mb:#17140e;--mi:#efe6d2;--ma:#c9a56b;--mh:rgba(230,197,106,.25)}
         nav button{font-size:11px}
         .mx{display:none;gap:4px}.mx button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 9px;font:inherit;font-size:12px}
@@ -610,6 +597,16 @@
         .br div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px;color:var(--mute)}
         .br i{display:block;width:100%;background:var(--em);border-radius:4px 4px 0 0;min-height:2px}
         .rc{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+
+        .hb{display:flex;gap:8px}
+        .mx{flex:1}.mx button{flex:1;padding:5px 2px}
+        .mm main{padding-bottom:10px}
+        .mf{justify-content:center;padding:3px 12px}
+        .bmr{align-items:center;font-size:14px}.bmr button{background:none;border:0;color:inherit;font:inherit;padding:6px 2px;text-align:start}.bmr button:disabled{opacity:.5}
+        .dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+        .dua{font-family:Amiri,serif;font-size:calc(var(--fs,26px)*.85);line-height:2.1;text-align:center;padding:10px 2px}
+        .dua h2{margin:6px 0;color:var(--ma);font-size:1.15em}.dua p{margin:6px 0 18px}
+        .dua .go{border:1.5px solid var(--ma);background:none;color:var(--mi);border-radius:14px;padding:10px 22px;font:inherit;font-size:16px}
     </style>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#0f7a5c">
@@ -623,11 +620,11 @@
 <body>
     <div class="stars" id="st"></div>
     <header>
-        <h1 id="ttl">ركن المسلم</h1><button class="tg" id="tg" aria-label="theme">🌓</button>
+        <h1 id="ttl">ركن المسلم</h1><div class="hb"><button class="tg" id="mt" aria-label="مصحف / أذكار">📖</button><button class="tg" id="tg" aria-label="theme">🌓</button></div>
     </header>
     <div class="top"><b id="hn"></b>
         <div class="seg" id="sg"><button>الصباح</button><button>المساء</button></div>
-        <div class="mx" id="mx"><button id="bm">A−</button><button id="bp">A+</button><button id="bi">الفهرس</button><button id="bt">الإحصائيات</button></div>
+        <div class="mx" id="mx"><button id="bm">A−</button><button id="bp">A+</button><button id="bb">العلامات</button><button id="bi">الفهرس</button><button id="bt">الإحصائيات</button></div>
     </div>
     <main id="m"></main>
     <nav id="nv"></nav>
@@ -712,8 +709,10 @@
         try { const x = JSON.parse(localStorage.getItem("azkar") || "{}"); if (x.d == day) S = x.s || {} } catch (e) { }
         const save = () => { try { localStorage.setItem("azkar", JSON.stringify({ d: day, s: S })) } catch (e) { } };
         const rl = n => n == 1 ? "مرة واحدة" : n == 2 ? "مرتان" : n <= 10 ? nf(n) + " مرات" : nf(n) + " مرة";
-                const SHOW_ICONS = true;
-        D.push({ k: "المصحف", n: "المصحف", e: "📖", i: [], mush: 1 });
+                const SHOW_ICONS = false; // غيّرها لـ true لو عاوز الأيقونات ترجع في شريط التنقل
+        try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t } catch (e) { }
+        let inM = false, duaOpen = false;
+        const DUA = "اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ، وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً. اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ، وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ، وَارْزُقْنِي تِلَاوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ، وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ. اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ. رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ، وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ. سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ، وَسَلَامٌ عَلَى الْمُرْسَلِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.";
         const MK = "mushaf2", BC = ["#d4a017", "#1f9d6b", "#d2506b"], AN = n => (+n).toLocaleString("ar-EG");
         let M = {}; try { M = JSON.parse(localStorage.getItem(MK) || "{}") } catch (e) { }
         M.bm = M.bm || [null, null, null]; M.kh = M.kh || { p: [], n: 0, done: [] }; M.days = M.days || {}; M.last = M.last || 1; M.fs = M.fs || 26;
@@ -729,10 +728,10 @@
         const fmtT = s => s < 60 ? AN(s) + " ث" : s < 3600 ? AN(Math.round(s / 60)) + " د" : AN(Math.floor(s / 3600)) + " س " + AN(Math.round(s % 3600 / 60)) + " د";
         function markRead(p) {
             const d = today(); if (!d.l.includes(p)) d.l.push(p);
-            if (!M.kh.p.includes(p)) { M.kh.p.push(p); if (M.kh.p.length >= 604) { M.kh.n++; M.kh.done.push(dk()); M.kh.p = [] } }
+            if (!M.kh.p.includes(p)) M.kh.p.push(p);
             sv()
         }
-        setInterval(() => { if (D[cur].mush && !document.hidden && Date.now() - lastAct < 90000) { const d = today(); d.s++; if (d.s % 10 == 0) sv() } }, 1000);
+        setInterval(() => { if (inM && !document.hidden && Date.now() - lastAct < 90000) { const d = today(); d.s++; if (d.s % 10 == 0) sv() } }, 1000);
         document.addEventListener("visibilitychange", () => { if (document.hidden) sv() });
         function sheet(html, init) {
             const o = document.createElement("div"); o.className = "ov"; o.innerHTML = `<div class="sh">${html}</div>`;
@@ -749,20 +748,36 @@
             }
             flush(Q.sm.has(z) || z >= Q.W.length); return h
         }
-        function show(p, keep) {
-            pg = Math.min(604, Math.max(1, p)); M.last = pg; sv();
+        function show(p, keep, dir) {
+            p = Math.min(604, Math.max(1, p)); if (dir && p == pg && !duaOpen) return;
+            pg = p; duaOpen = false; M.last = pg; sv();
             const mc = $("#mc"), top = keep ? mc.scrollTop : 0; mc.style.setProperty("--fs", M.fs + "px"); mc.innerHTML = pageHTML(pg); mc.scrollTop = top;
+            mc.style.animation = "none"; if (dir) { void mc.offsetWidth; mc.style.animation = dir + " .3s both" }
             const a = Q.ps[pg - 1], z = pg < 604 ? Q.ps[pg] : Q.W.length;
             $("#mj").textContent = "الجزء " + AN(ub(Q.js, a) + 1); $("#ms").textContent = Q.sn[ub(Q.sf, ub(Q.as, z - 1))][0];
             $("#pn").textContent = AN(pg) + " / " + AN(604);
-            $("#bk").innerHTML = ""; M.bm.forEach((b, i) => {
-                const x = document.createElement("button"); x.style.setProperty("--bc", BC[i]); x.disabled = !b;
-                if (b) { const f = ayInfo(b.g); x.textContent = `${AN(i + 1)}· ${f.name} ${AN(f.n)}`; x.onclick = () => { sel = b.g; show(pageOf(Q.as[b.g])); const e = $("#mc").querySelector(`.ay[data-g="${b.g}"]`); e && e.scrollIntoView({ block: "center" }) } } else x.textContent = `علامة ${AN(i + 1)}`;
-                $("#bk").append(x)
-            });
-            clearTimeout(rt); rt = setTimeout(() => { if (D[cur].mush && !document.hidden) markRead(pg) }, 12000)
+            clearTimeout(rt); rt = setTimeout(() => { if (inM && !document.hidden) markRead(pg) }, 12000)
         }
-        function ayahSheet(g) {
+        function khatmaAsk() {
+            sheet(`<h3>وصلت لآخر المصحف</h3><div class="sh-a" style="font-size:18px">هل دي ختمة كاملة؟</div><div class="sh-r"><button data-y>أيوه، ختمت</button><button data-n>لا</button></div>`, (el, close) => {
+                el.onclick = e => { if (e.target.closest("[data-n]")) close(); if (e.target.closest("[data-y]")) { close(); M.kh.n++; M.kh.done.push(dk()); M.kh.p = []; M.last = 1; sv(); duaView() } }
+            })
+        }
+        function duaView() {
+            duaOpen = true; sel = -1; const mc = $("#mc"); mc.scrollTop = 0; mc.style.animation = "none"; void mc.offsetWidth; mc.style.animation = "sn .3s both";
+            mc.innerHTML = `<div class="dua"><h2>دعاء ختم القرآن</h2><p>${DUA}</p><button class="go" data-r>آمين — ابدأ من الفاتحة</button></div>`;
+            $("#mj").textContent = "ختمة " + AN(M.kh.n); $("#ms").textContent = "دعاء الختم"; $("#pn").textContent = ""
+        }
+        function bmSheet() {
+            sheet(`<h3>العلامات</h3>${[0, 1, 2].map(i => { const b = M.bm[i]; let t = " — فاضية"; if (b) { const f = ayInfo(b.g); t = ` — سورة ${f.name} • آية ${AN(f.n)} • ص ${AN(pageOf(Q.as[b.g]))}` } return `<div class="rc bmr"><button ${b ? `data-j="${i}"` : "disabled"}><i class="dt" style="background:${BC[i]}"></i>علامة ${AN(i + 1)}${t}</button>${b ? `<button data-x="${i}">✕</button>` : ""}</div>` }).join("")}<div class="hint">لحفظ علامة: اضغط على أي آية في الصفحة</div>`, (el, close) => {
+                el.onclick = e => {
+                    const j = e.target.closest("[data-j]"), x = e.target.closest("[data-x]");
+                    if (j) { const g = M.bm[+j.dataset.j].g; close(); sel = g; show(pageOf(Q.as[g])); const a = $("#mc").querySelector(`.ay[data-g="${g}"]`); a && a.scrollIntoView({ block: "center" }) }
+                    if (x) { M.bm[+x.dataset.x] = null; sv(); close(); show(pg, 1); bmSheet() }
+                }
+            })
+        }
+                function ayahSheet(g) {
             const f = ayInfo(g);
             sheet(`<h3>${f.name} • آية ${AN(f.n)}</h3><div class="sh-a">${ayTxt(g)}</div><div class="sh-r">${[0, 1, 2].map(i => `<button data-b="${i}" style="--bc:${BC[i]}">${M.bm[i] ? (M.bm[i].g == g ? "إزالة" : "استبدال") : "حفظ"} علامة ${AN(i + 1)}</button>`).join("")}</div><div class="sh-r"><button data-c>نسخ الآية</button></div>`, (el, close) => {
                 el.onclick = e => {
@@ -795,25 +810,27 @@
             <div class="hint">الصفحة بتتحسب «مقروءة» لما تفضل عليها ١٢ ثانية</div>`)
         }
         function mushRender() {
-            $("#hn").textContent = "المصحف"; $("#sg").style.display = "none";
-            document.querySelectorAll("nav button").forEach((b, i) => b.classList.toggle("on", i == cur));
+            $("#hn").style.display = "none"; $("#sg").style.display = "none"; $("#nv").style.display = "none";
             const m = $("#m"); m.innerHTML = '<div class="toast">جاري تحميل المصحف…</div>';
-            let sx = 0, sy = 0; const act = () => lastAct = Date.now(), go = (dx, dy) => { if (Q && Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) { sel = -1; show(pg + (dx > 0 ? 1 : -1)) } };
+            let sx = 0, sy = 0; const act = () => lastAct = Date.now(), go = (dx, dy) => {
+                if (!Q || duaOpen || Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return; sel = -1;
+                if (dx > 0) { if (pg == 604) khatmaAsk(); else show(pg + 1, 0, "sn") } else show(pg - 1, 0, "sp")
+            };
             m.ontouchstart = e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; act() }; m.ontouchend = e => { const t = e.changedTouches[0]; go(t.clientX - sx, t.clientY - sy) };
             m.onpointerdown = e => { if (e.pointerType == "mouse") { sx = e.clientX; sy = e.clientY } }; m.onpointerup = e => { if (e.pointerType == "mouse") go(e.clientX - sx, e.clientY - sy) };
             ldQ().then(() => {
-                if (!D[cur].mush) return;
-                m.innerHTML = `<div class="mp"><div class="mh"><span id="mj"></span><span id="ms"></span></div><div class="bms" id="bk"></div><div class="mc" id="mc"></div><div class="mf"><button id="pv">› السابقة</button><span id="pn"></span><button id="nx">التالية ‹</button></div></div>`;
-                $("#pv").onclick = () => { sel = -1; show(pg - 1) }; $("#nx").onclick = () => { sel = -1; show(pg + 1) };
-                $("#mc").onclick = e => { act(); const a = e.target.closest(".ay"); if (a) { sel = +a.dataset.g; show(pg, 1); ayahSheet(sel) } }; $("#mc").onscroll = act;
+                if (!inM) return;
+                m.innerHTML = `<div class="mp"><div class="mh"><span id="mj"></span><span id="ms"></span></div><div class="mc" id="mc"></div><div class="mf"><span id="pn"></span></div></div>`;
+                $("#mc").onclick = e => { act(); if (e.target.closest("[data-r]")) { sel = -1; show(1, 0, "sn"); return } const a = e.target.closest(".ay"); if (a && !duaOpen) { sel = +a.dataset.g; show(pg, 1); ayahSheet(sel) } }; $("#mc").onscroll = act;
                 show(M.last)
             }).catch(() => { m.innerHTML = '<div class="toast">تعذّر تحميل المصحف (quran.json)</div>' })
         }
-        $("#bm").onclick = () => { M.fs = Math.max(18, M.fs - 2); sv(); Q && $("#mc") && show(pg, 1) };
+                $("#bm").onclick = () => { M.fs = Math.max(18, M.fs - 2); sv(); Q && $("#mc") && show(pg, 1) };
         $("#bp").onclick = () => { M.fs = Math.min(42, M.fs + 2); sv(); Q && $("#mc") && show(pg, 1) };
-        $("#bi").onclick = () => Q && indexSheet(); $("#bt").onclick = statsSheet;
+        $("#bi").onclick = () => Q && indexSheet(); $("#bt").onclick = statsSheet; $("#bb").onclick = () => Q && bmSheet();
+        $("#mt").onclick = () => { inM = !inM; $("#mt").textContent = inM ? "📿" : "📖"; lastAct = Date.now(); render() };
         function render() {
-            clearTimeout(rt); $("#mx").style.display = D[cur].mush ? "flex" : "none"; if (D[cur].mush) return mushRender();
+            clearTimeout(rt); document.body.classList.toggle("mm", inM); $("#mx").style.display = inM ? "flex" : "none"; $("#hn").style.display = $("#nv").style.display = inM ? "none" : ""; if (inM) return mushRender();
             const k = cur + (cur == 0 ? "_" + mode : ""), v = S[k] = S[k] || {}, m = $("#m"), c = D[cur], L = []; let pos = 0;
             $("#hn").textContent = cur == 0 ? (mode ? "أذكار المساء" : "أذكار الصباح") : c.k;
             $("#sg").style.display = cur == 0 ? "flex" : "none";
@@ -849,7 +866,7 @@
         }
         D.forEach((c, i) => { const b = document.createElement("button"); b.innerHTML = SHOW_ICONS ? `<em>${c.e}</em>${c.n}` : c.n; b.onclick = () => { cur = i; render(); scrollTo({ top: 0 }) }; $("#nv").append(b) });
         [...$("#sg").children].forEach((b, i) => b.onclick = () => { mode = i; render(); scrollTo({ top: 0 }) });
-        $("#tg").onclick = () => { const r = document.documentElement, dk = getComputedStyle(r).colorScheme == "dark"; r.dataset.theme = dk ? "light" : "dark" };
+        $("#tg").onclick = () => { const r = document.documentElement, dk = getComputedStyle(r).colorScheme == "dark"; r.dataset.theme = dk ? "light" : "dark"; try { localStorage.setItem("theme", r.dataset.theme) } catch (e) { } };
         for (let i = 0; i < 26; i++) { const e = document.createElement("i"); e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 4}s`; $("#st").append(e) }
         render();
         if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
