@@ -869,7 +869,7 @@
         $("#tg").onclick = () => { const r = document.documentElement, dk = getComputedStyle(r).colorScheme == "dark"; r.dataset.theme = dk ? "light" : "dark"; try { localStorage.setItem("theme", r.dataset.theme) } catch (e) { } };
         for (let i = 0; i < 26; i++) { const e = document.createElement("i"); e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 4}s`; $("#st").append(e) }
         render();
-        if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+        if ("serviceWorker" in navigator) { const had = navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !window._rl) { window._rl = 1; location.reload() } }); addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { })) }
     </script>
 </body>
 
